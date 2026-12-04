@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Ocson Store Inc — Theme tokens (light & dark)
+   ========================================================================== */
+html[data-theme="light"] {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --surface-3: #e8edf4;
+  --card: #ffffff;
+  --sidebar-bg: #0b1f3a;
+  --sidebar-border: rgba(255, 255, 255, .075);
+  --sidebar-text: #c9d5e4;
+  --sidebar-muted: #7e93ab;
+  --topbar-bg: rgba(255, 255, 255, .88);
+  --text: #1d2b3c;
+  --text-soft: #46586d;
+  --heading: #0b1f3a;
+  --muted: #708196;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --input-bg: #ffffff;
+  --hover: #f8fafc;
+  --link: #128a3f;
+  --scroll-thumb: #cbd5e1;
+  --focus-ring: rgba(22, 163, 74, .15);
+  --table-head: #f8fafc;
+  --table-stripe: #fbfcfe;
+  --chart-grid: #edf1f6;
+  --chart-text: #64748b;
+  --badge-neutral-bg: #eef2f7;
+  --badge-neutral-text: #475569;
+  --overlay: rgba(6, 20, 38, .5);
+  --green-soft: #eaf9ef;
+  --danger-soft: #fdecec;
+  --warning-soft: #fff7e6;
+  --info-soft: #eaf2ff;
+}
+
+html[data-theme="dark"] {
+  --bg: #080f1b;
+  --surface: #0e1a2b;
+  --surface-2: #152438;
+  --surface-3: #1c2e45;
+  --card: #0f1d30;
+  --sidebar-bg: #060f1c;
+  --sidebar-border: rgba(255, 255, 255, .06);
+  --sidebar-text: #a9bacf;
+  --sidebar-muted: #667d97;
+  --topbar-bg: rgba(8, 15, 27, .9);
+  --text: #d9e2ee;
+  --text-soft: #b0c0d3;
+  --heading: #f2f6fb;
+  --muted: #8095ad;
+  --border: #1e3149;
+  --border-strong: #2b425e;
+  --input-bg: #0b1727;
+  --hover: #122135;
+  --link: #45cf7d;
+  --scroll-thumb: #2b425e;
+  --focus-ring: rgba(52, 194, 107, .18);
+  --table-head: #122135;
+  --table-stripe: #101d2f;
+  --chart-grid: #1a2b42;
+  --chart-text: #93a7bf;
+  --badge-neutral-bg: #1a2b42;
+  --badge-neutral-text: #b7c7d9;
+  --overlay: rgba(2, 8, 16, .72);
+  --green-soft: rgba(22, 163, 74, .14);
+  --danger-soft: rgba(220, 38, 38, .15);
+  --warning-soft: rgba(217, 119, 6, .16);
+  --info-soft: rgba(37, 99, 235, .16);
+}
+
+html[data-theme="dark"] .brand-text strong { color: #fff; }
+html[data-theme="dark"] .avatar { background: linear-gradient(150deg, var(--green-600), var(--green-700)); }
+html[data-theme="dark"] .login-panel { background: var(--surface); }
+html[data-theme="dark"] .login-form-wrap h2 { color: var(--heading); }
+html[data-theme="dark"] .mobile-brand { color: var(--heading); }
+html[data-theme="dark"] .search-result .sr-icon { color: #9cc4ff; }
+html[data-theme="dark"] .offline-banner { background: #3a2a08; color: #fcd782; border-color: #5a430c; }
+html[data-theme="dark"] .offline-banner .link-btn { color: #fcd782; }
+html[data-theme="dark"] img.invert-dark { filter: brightness(.92); }

@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Ocson Store Inc — Responsive rules
+   ========================================================================== */
+
+@media (max-width: 1280px) {
+  .global-search { width: 240px; }
+  .user-chip-text { display: none; }
+  .topbar { padding-inline: 20px; }
+  .view { padding: 20px 20px 44px; }
+}
+
+@media (max-width: 1100px) {
+  .topbar-right { gap: 8px; }
+  .conn-chip span:last-child { display: none; }
+  .conn-chip { padding: 0 8px; }
+  .global-search kbd { display: none; }
+  .global-search { width: 210px; }
+}
+
+@media (max-width: 1024px) {
+  :root { --topbar-height: 66px; }
+  body.sidebar-collapsed .sidebar { width: var(--sidebar-width); }
+  body.sidebar-collapsed .main-wrap { margin-left: 0; }
+  body.sidebar-collapsed .brand-text,
+  body.sidebar-collapsed .nav-label,
+  body.sidebar-collapsed .nav-item span,
+  body.sidebar-collapsed .nav-badge,
+  body.sidebar-collapsed .sync-mini,
+  body.sidebar-collapsed .version-tag { display: revert; }
+  body.sidebar-collapsed .nav-item { justify-content: flex-start; padding: 9px 11px; }
+  body.sidebar-collapsed .sidebar-head { justify-content: space-between; }
+
+  .sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width) !important;
+    box-shadow: var(--shadow-lg);
+    transition: transform var(--transition);
+  }
+  body.sidebar-open .sidebar { transform: translateX(0); }
+  .sidebar-scrim {
+    display: block; position: fixed; inset: 0; z-index: calc(var(--z-sidebar) - 1);
+    background: var(--overlay); opacity: 0; visibility: hidden; transition: opacity var(--transition), visibility var(--transition);
+  }
+  body.sidebar-open .sidebar-scrim { opacity: 1; visibility: visible; }
+  .main-wrap { margin-left: 0 !important; }
+  .mobile-menu { display: inline-grid !important; }
+  .sidebar-collapse { display: none; }
+  .topbar { padding: 10px 16px; min-height: var(--topbar-height); }
+  .view { padding: 18px 16px 44px; }
+  .page-heading p { display: none; }
+  .global-search { width: 200px; max-width: 30vw; }
+  .search-results { right: auto; width: 320px; max-width: 82vw; }
+}
+
+@media (max-width: 860px) {
+  .topbar-right .conn-chip { display: none; }
+  .page-heading h1 { font-size: 1.05rem; }
+  .global-search { width: 160px; }
+  .form-grid.cols-3 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .form-grid .span-3 { grid-column: span 2; }
+}
+
+@media (max-width: 760px) {
+  .global-search { display: none; }
+  .topbar { gap: 8px; }
+  .topbar-left, .topbar-right { gap: 8px; }
+  .view { padding: 14px 12px 40px; }
+  .page-intro h2 { font-size: 1.1rem; }
+  .toolbar { gap: 7px; }
+  .search-box { flex: 1 1 100%; min-width: 0; }
+  .toolbar .spacer { display: none; }
+  .filter-select, .filter-date { flex: 1 1 130px; min-width: 0; width: 100%; }
+  .form-grid, .form-grid.cols-3 { grid-template-columns: 1fr; }
+  .form-grid .span-2, .form-grid .span-3 { grid-column: span 1; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .detail-item.full { grid-column: span 1; }
+  .modal-backdrop { padding: 0; align-items: flex-end; }
+  .modal { border-radius: var(--radius-lg) var(--radius-lg) 0 0; max-width: 100% !important; max-height: 94vh; display: flex; flex-direction: column; margin: 0; }
+  .modal-body { max-height: none; flex: 1; overflow-y: auto; }
+  .modal-foot { position: sticky; bottom: 0; background: var(--surface); }
+  .modal-foot .btn { flex: 1 1 auto; }
+  .toast-host { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+  .toast { width: 100%; }
+  .page-actions { width: 100%; }
+  .page-actions .btn { flex: 1 1 auto; }
+  .section-head { flex-direction: column; align-items: flex-start; }
+  .welcome-banner { padding: 18px; }
+  .welcome-banner h2 { font-size: 1.15rem; }
+  .table-foot { justify-content: center; }
+  .settings-panel-body { padding: 14px; }
+  .setting-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .setting-row .switch { align-self: flex-start; }
+  .receipt { width: 100%; }
+  .pos-product-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .pos-product .p-img { height: 64px; }
+  .pay-methods { grid-template-columns: repeat(3, 1fr); }
+  .login-panel { padding: 26px 18px; }
+}
+
+@media (max-width: 480px) {
+  .topbar { padding: 8px 10px; }
+  .icon-btn { width: 34px; height: 34px; }
+  .user-chip { padding: 2px; }
+  .avatar { width: 32px; height: 32px; }
+  .page-heading h1 { font-size: .98rem; }
+  .kpi-grid { gap: 10px; }
+  .kpi-card { padding: 12px; }
+  .kpi-value { font-size: 1.15rem; }
+  .chart-body { height: 210px; }
+  .chart-body.tall { height: 250px; }
+  .btn { height: 36px; padding: 0 11px; font-size: .78rem; }
+  .btn-sm { height: 30px; }
+  .segmented { width: 100%; overflow-x: auto; }
+  .segmented button { flex: 0 0 auto; }
+  .welcome-actions { width: 100%; }
+  .welcome-actions .btn { flex: 1 1 auto; }
+  .pos-product-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .pos-product { padding: 8px; }
+  .modal-head, .modal-body { padding-inline: 14px; }
+  .modal-foot { padding-inline: 14px; }
+  .timeline-item .t-head { flex-direction: column; gap: 1px; }
+  .report-summary { grid-template-columns: 1fr 1fr; }
+}
+
+/* Safe areas for installed mobile app */
+@supports (padding: env(safe-area-inset-top)) {
+  .topbar { padding-top: max(10px, env(safe-area-inset-top)); }
+  .sidebar { padding-bottom: env(safe-area-inset-bottom); }
+  .view { padding-bottom: max(44px, env(safe-area-inset-bottom)); }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
