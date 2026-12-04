@@ -1,0 +1,3 @@
+Initial commit: Ocson Store Inc offline-first retail PWA
+
+Complete application shell, 14 business modules, IndexedDB/Dexie local store, PBKDF2 authentication, queued multi-device sync with conflict handling, Google Apps Script backend, PWA service worker, GitHub Pages workflow, and documentation.
