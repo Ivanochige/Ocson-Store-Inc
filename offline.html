@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <title>Offline — Ocson Store Inc</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --green: #16a34a;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink);
+      background: radial-gradient(1000px 600px at 15% -10%, #dbeafe 0%, transparent 60%),
+                  radial-gradient(900px 600px at 100% 110%, #dcfce7 0%, transparent 55%), var(--bg);
+    }
+    .card {
+      width: min(560px, 100%); background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 36px 34px; box-shadow: 0 28px 60px rgba(15, 23, 42, .12);
+      text-align: center;
+    }
+    .mark {
+      width: 72px; height: 72px; border-radius: 22px; margin: 0 auto 18px; display: grid;
+      place-items: center; background: var(--navy); position: relative;
+    }
+    .mark::after {
+      content: ""; width: 36px; height: 36px; border-radius: 50%;
+      border: 8px solid var(--green); box-sizing: border-box;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.55rem; letter-spacing: -.02em; }
+    p { margin: 0 0 8px; color: var(--muted); line-height: 1.6; font-size: .94rem; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 20px; padding: 7px 14px;
+      border-radius: 999px; background: #fef3c7; color: #92400e; font-size: .78rem; font-weight: 700;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    button, a.btn {
+      appearance: none; border: 1px solid transparent; cursor: pointer; text-decoration: none;
+      border-radius: 10px; padding: 11px 18px; font: inherit; font-size: .88rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .primary { background: var(--navy); color: #fff; }
+    .primary:hover { background: #132d52; }
+    .ghost { background: #fff; border-color: var(--border); color: var(--ink); }
+    .ghost:hover { background: #f8fafc; }
+    .note { margin-top: 22px; font-size: .78rem; color: var(--muted); }
+    ul { text-align: left; margin: 18px auto 0; padding-left: 20px; max-width: 420px; color: var(--muted); font-size: .85rem; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark" aria-hidden="true"></div>
+    <h1>You are offline</h1>
+    <p>Ocson Store Inc could not load this page from the network. The app shell is cached, so any page you have opened before is still available.</p>
+    <div class="pill"><span class="dot"></span> No internet connection</div>
+    <div class="actions">
+      <a class="btn primary" href="./index.html#/dashboard">Open the app</a>
+      <button class="btn ghost" type="button" onclick="location.reload()">Try again</button>
+    </div>
+    <ul>
+      <li>Sales, stock changes, payments and customers keep working offline.</li>
+      <li>Everything is saved in this device's IndexedDB.</li>
+      <li>Queued changes upload automatically when the connection returns.</li>
+    </ul>
+    <p class="note">If this is your first visit, connect to the internet once so the service worker can cache the application.</p>
+  </main>
+  <script>
+    if (navigator.onLine) {
+      setTimeout(function () { location.replace('./index.html#/dashboard'); }, 900);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="description" content="Ocson Store Inc - offline-first retail, stock, sales and business management system." />
+  <title>Ocson Store Inc</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="boot-loader" class="boot-loader" aria-live="polite">
+    <div class="boot-mark">O</div>
+    <div class="boot-name">Ocson Store Inc</div>
+    <div class="boot-bar"><span></span></div>
+    <div class="boot-note">Preparing your local database…</div>
+  </div>
+
+  <!-- Login / first run -->
+  <section id="login-screen" class="login-screen hidden" aria-label="Sign in">
+    <div class="login-brand">
+      <div class="login-brand-inner">
+        <div class="brand-logo large">O</div>
+        <h1>Ocson Store Inc</h1>
+        <p>Retail, stock, sales and financial management for modern businesses. Works offline, synchronises everywhere.</p>
+        <ul class="login-points">
+          <li><i data-lucide="wifi-off"></i> Offline-first sales &amp; stock</li>
+          <li><i data-lucide="refresh-cw"></i> Multi-device Google Sheets sync</li>
+          <li><i data-lucide="shield-check"></i> Role-based access &amp; audit trail</li>
+        </ul>
+      </div>
+      <div class="login-brand-foot">© <span id="login-year"></span> Ocson Inc. All rights reserved.</div>
+    </div>
+    <div class="login-panel">
+      <div class="login-form-wrap">
+        <div class="mobile-brand"><span class="brand-logo">O</span> Ocson Store Inc</div>
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in to manage your store.</p>
+        <form id="login-form" autocomplete="on" novalidate>
+          <label class="field">
+            <span>Email or username</span>
+            <input id="login-identifier" name="username" type="text" autocomplete="username" placeholder="admin@ocson.local" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <div class="password-wrap">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+              <button type="button" class="icon-btn" id="toggle-password" aria-label="Show password"><i data-lucide="eye"></i></button>
+            </div>
+          </label>
+          <div class="login-row">
+            <label class="check"><input type="checkbox" id="remember-device" /> <span>Trust this device</span></label>
+            <button type="button" class="link-btn" id="forgot-password">Forgot password?</button>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="login-submit"><i data-lucide="log-in"></i> Sign in</button>
+          <p class="login-error hidden" id="login-error" role="alert"></p>
+        </form>
+        <div class="login-setup-note">
+          <i data-lucide="info"></i>
+          <p>Default first-run administrator: <strong>admin@ocson.local</strong> / <strong>Ocson@2026</strong>. Change the password after signing in.</p>
+        </div>
+        <div class="login-status"><span id="login-connection" class="dot offline"></span> <span id="login-connection-text">Local mode</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-head">
+        <a href="#/dashboard" class="brand">
+          <span class="brand-logo">O</span>
+          <span class="brand-text"><strong>Ocson</strong><small>Store Inc</small></span>
+        </a>
+        <button class="icon-btn sidebar-collapse" id="sidebar-collapse" aria-label="Collapse sidebar"><i data-lucide="panel-left-close"></i></button>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+          <p class="nav-label">Overview</p>
+          <a class="nav-item" href="#/dashboard" data-route="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+          <a class="nav-item" href="#/sales" data-route="sales"><i data-lucide="shopping-cart"></i><span>Sales / POS</span><em class="nav-badge" data-badge="sales"></em></a>
+          <a class="nav-item" href="#/orders" data-route="orders"><i data-lucide="clipboard-list"></i><span>Orders</span><em class="nav-badge" data-badge="orders"></em></a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">Catalogue</p>
+          <a class="nav-item" href="#/products" data-route="products"><i data-lucide="package"></i><span>Products</span></a>
+          <a class="nav-item" href="#/inventory" data-route="inventory"><i data-lucide="boxes"></i><span>Inventory</span><em class="nav-badge warn" data-badge="lowstock"></em></a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">Relationships</p>
+          <a class="nav-item" href="#/customers" data-route="customers"><i data-lucide="users"></i><span>Customers</span></a>
+          <a class="nav-item" href="#/suppliers" data-route="suppliers"><i data-lucide="truck"></i><span>Suppliers</span></a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">Operations</p>
+          <a class="nav-item" href="#/purchases" data-route="purchases"><i data-lucide="package-plus"></i><span>Purchases</span></a>
+          <a class="nav-item" href="#/expenses" data-route="expenses"><i data-lucide="receipt-text"></i><span>Expenses</span></a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">Insights</p>
+          <a class="nav-item" href="#/reports" data-route="reports"><i data-lucide="bar-chart-3"></i><span>Reports</span></a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">System</p>
+          <a class="nav-item" href="#/users" data-route="users"><i data-lucide="user-cog"></i><span>Users</span></a>
+          <a class="nav-item" href="#/notifications" data-route="notifications"><i data-lucide="bell"></i><span>Notifications</span><em class="nav-badge danger" data-badge="notifications"></em></a>
+          <a class="nav-item" href="#/database" data-route="database"><i data-lucide="database"></i><span>Database</span></a>
+          <a class="nav-item" href="#/settings" data-route="settings"><i data-lucide="settings"></i><span>Settings</span></a>
+        </div>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="sync-mini">
+          <div class="sync-mini-head"><span id="sidebar-conn-dot" class="dot offline"></span><span id="sidebar-conn-text">Offline</span></div>
+          <p id="sidebar-last-sync">Never synchronised</p>
+          <button class="btn btn-outline btn-sm" id="sidebar-sync-btn"><i data-lucide="refresh-cw"></i> Sync now</button>
+        </div>
+        <div class="version-tag">v<span data-app-version>1.0.0</span></div>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu" id="mobile-menu-btn" aria-label="Open menu"><i data-lucide="menu"></i></button>
+          <div class="page-heading">
+            <h1 id="page-title">Dashboard</h1>
+            <p id="page-subtitle">Business overview</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="global-search" id="global-search-wrap">
+            <i data-lucide="search"></i>
+            <input type="search" id="global-search" placeholder="Search products, customers, sales…" autocomplete="off" aria-label="Global search" />
+            <kbd>Ctrl K</kbd>
+            <div class="search-results hidden" id="global-search-results"></div>
+          </div>
+          <div class="conn-chip" id="topbar-conn" title="Connection status">
+            <span class="dot offline" id="topbar-conn-dot"></span><span id="topbar-conn-text">Offline</span>
+          </div>
+          <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle light / dark theme"><i data-lucide="moon"></i></button>
+          <button class="icon-btn has-indicator" id="notif-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="indicator hidden" id="notif-indicator"></span></button>
+          <div class="user-menu">
+            <button class="user-chip" id="user-menu-btn" aria-haspopup="menu" aria-expanded="false">
+              <span class="avatar" id="user-avatar">A</span>
+              <span class="user-chip-text"><strong id="user-name">Administrator</strong><small id="user-role">Administrator</small></span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="dropdown hidden" id="user-dropdown" role="menu">
+              <div class="dropdown-head"><strong id="user-email">admin@ocson.local</strong><small id="device-label">Device</small></div>
+              <button data-menu="profile" role="menuitem"><i data-lucide="user"></i> My profile</button>
+              <button data-menu="settings" role="menuitem"><i data-lucide="settings"></i> Settings</button>
+              <button data-menu="lock" role="menuitem"><i data-lucide="lock"></i> Lock screen</button>
+              <hr />
+              <button data-menu="logout" class="danger" role="menuitem"><i data-lucide="log-out"></i> Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="offline-banner hidden" id="offline-banner">
+        <i data-lucide="wifi-off"></i>
+        <span>You are offline. Sales, stock and customers are saved on this device and will synchronise automatically.</span>
+        <button class="link-btn" id="offline-banner-close">Dismiss</button>
+      </div>
+
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Hosts -->
+  <div id="modal-host"></div>
+  <div id="toast-host" class="toast-host" aria-live="polite"></div>
+  <div id="confirm-host"></div>
+
+  <div id="update-toast" class="update-toast hidden">
+    <span>A new version of Ocson Store is available.</span>
+    <button class="btn btn-primary btn-sm" id="reload-app">Reload</button>
+  </div>
+
+  <noscript><div class="noscript">Ocson Store Inc requires JavaScript. Please enable JavaScript in your browser.</div></noscript>
+
+  <script>window.Modules = window.Modules || {};</script>
+  <script src="js/vendor/dexie.min.js"></script>
+  <script src="js/vendor/chart.umd.min.js"></script>
+  <script src="js/vendor/lucide.min.js"></script>
+  <script src="js/vendor/jspdf.umd.min.js"></script>
+  <script src="js/vendor/xlsx.full.min.js"></script>
+
+  <script src="js/utils.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/offline.js"></script>
+  <script src="js/shared-ui.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/inventory.js"></script>
+  <script src="js/sales.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/purchases.js"></script>
+  <script src="js/customers.js"></script>
+  <script src="js/suppliers.js"></script>
+  <script src="js/expenses.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/users.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/database-page.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
