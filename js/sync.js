@@ -125,10 +125,32 @@
     return !!(session && session.backend && session.token);
   }
 
+  function cloudSignInHint() {
+    const last = window.Auth && typeof Auth.lastCloudAuthError === 'function' ? Auth.lastCloudAuthError() : null;
+    if (!last) return '';
+    const code = last.code || 'api_error';
+    if (code === 'invalid_credentials') {
+      return ' The cloud backend rejected the last password. Use the password stored in the Google Sheet, or reset the cloud administrator verifier.';
+    }
+    if (code === 'invalid_challenge') {
+      return ' The cloud sign-in challenge expired or was rejected. Try signing in again.';
+    }
+    if (code === 'account_disabled' || code === 'account_locked') {
+      return ' The cloud account is not available: ' + last.message;
+    }
+    if (code === 'offline' || code === 'timeout' || code === 'empty' || code === 'api_error') {
+      return ' The Apps Script Web App could not be reached (' + code + '). Check the URL and set web-app access to Anyone.';
+    }
+    if (code === 'challenge_failed') {
+      return ' The backend could not create a sign-in challenge. Redeploy the Apps Script project.';
+    }
+    return ' Last cloud sign-in error (' + code + '): ' + last.message;
+  }
+
   function requireCloudSession() {
     if (!API.isConfigured()) return false;
     if (hasCloudSession()) return true;
-    throw new Error('Cloud sign-in required. Sign out and sign in again so this device can create a secure Google Sheets session.');
+    throw new Error('Cloud sign-in required. Sign out and sign in again so this device can create a secure Google Sheets session.' + cloudSignInHint());
   }
 
   async function autoSync(reason) {

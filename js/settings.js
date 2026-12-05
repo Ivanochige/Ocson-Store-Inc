@@ -41,6 +41,10 @@
     const apiUrl = API.getUrl() || settings.apiUrl || '';
     const apiMode = API.getMode();
     const showCloudLoginNote = API.isConfigured() && !sessionIsCloud();
+    const lastCloudError = window.Auth && typeof Auth.lastCloudAuthError === 'function' ? Auth.lastCloudAuthError() : null;
+    const cloudErrorDetail = lastCloudError
+      ? `<br><strong>Last cloud sign-in error:</strong> <span class="mono">${Utils.escapeHTML(lastCloudError.code || 'api_error')}</span> — ${Utils.escapeHTML(lastCloudError.message)}${lastCloudError.at ? ' <span class="muted">(' + Utils.escapeHTML(Utils.relativeTime(lastCloudError.at)) + ')</span>' : ''}`
+      : '';
 
     view.innerHTML = `
       <div class="page-intro">
@@ -136,7 +140,7 @@
                 { name: 'syncIntervalSeconds', label: 'Automatic sync interval (seconds)', type: 'number', min: 20, step: '1', hint: 'Minimum 20 seconds.' },
                 { name: 'autoSync', label: 'Synchronise automatically', type: 'checkbox', hint: 'Push and pull changes in the background.' }
               ], Object.assign({}, settings, { apiUrl: apiUrl, apiMode: apiMode }))}
-              ${showCloudLoginNote ? '<div class="callout warn mb-16"><i data-lucide="user-round-check"></i><span>This device is signed in locally. Sign out and sign in again before synchronising so Apps Script can authenticate the session.</span></div>' : ''}
+              ${showCloudLoginNote ? `<div class="callout warn mb-16"><i data-lucide="user-round-check"></i><span>This device is signed in locally. Sign out and sign in again before synchronising so Apps Script can authenticate the session.${cloudErrorDetail}</span></div>` : ''}
               <div class="sync-big mt-16">
                 <div class="sync-ring"><i data-lucide="cloud"></i></div>
                 <div class="sb-text">
@@ -418,8 +422,10 @@
       }
       Utils.toast('success', 'Connection successful', health && health.records ? `${Utils.num(health.records)} backend records available.` : 'The Apps Script backend responded.');
       if (!sessionIsCloud()) {
+        const last = window.Auth && typeof Auth.lastCloudAuthError === 'function' ? Auth.lastCloudAuthError() : null;
         Utils.toast('warn', 'Backend reachable — sign in again',
-          'The Web App responded, but this device has a local session. Sign out and sign in again before synchronising.');
+          'The Web App responded, but this device has a local session. Sign out and sign in again before synchronising.' +
+          (last ? ' Last sign-in error: ' + last.message : ''));
       }
       Sync.updateConnection();
     } catch (err) {

@@ -9,6 +9,7 @@
 
   const SESSION_KEY = 'ocson_session';
   const LOCK_KEY = 'ocson_locked';
+  const CLOUD_ERROR_KEY = 'ocson_last_cloud_auth_error';
   const SESSION_HOURS = 12;
   const ITERATIONS = 120000;
   const DEFAULT_PASSWORD = 'Ocson@2026';
@@ -106,6 +107,30 @@
         return null;
       }
       return parsed;
+    } catch (_) { return null; }
+  }
+
+  /* -------------------------------------------------- Cloud auth diagnostics */
+  function rememberCloudError(err) {
+    try {
+      localStorage.setItem(CLOUD_ERROR_KEY, JSON.stringify({
+        at: new Date().toISOString(),
+        code: (err && err.code) || 'api_error',
+        message: (err && err.message) || String(err || 'Unknown cloud sign-in error')
+      }));
+    } catch (_) { /* storage may be unavailable; diagnostics are best effort */ }
+  }
+
+  function clearCloudError() {
+    try { localStorage.removeItem(CLOUD_ERROR_KEY); } catch (_) {}
+  }
+
+  function lastCloudAuthError() {
+    try {
+      const raw = localStorage.getItem(CLOUD_ERROR_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.message ? parsed : null;
     } catch (_) { return null; }
   }
 
@@ -249,8 +274,12 @@
         });
         backendToken = result.token;
         backendUser = result.user;
+        clearCloudError();
       } catch (err) {
         backendError = err;
+        // Keep the reason so Settings and sync can explain why the device is
+        // still on a local-only session, not just say "sign in again".
+        rememberCloudError(err);
         if (err && (err.code === 'account_disabled' || err.code === 'account_locked')) {
           await registerFailure(userRow);
           throw new Error(err.code === 'account_locked'
@@ -474,6 +503,7 @@
     ROLE_PERMISSIONS, ROLE_LABELS, DEFAULT_PASSWORD,
     hashPassword, verifyPassword,
     login, logout, restoreSession, isAuthenticated, current, token, user,    can, require, permissionsFor, requireSession,
+    lastCloudAuthError,
     ensureDefaultAdmin, createUser, updateUser, changePassword, verifyCurrentPassword,
     lock, unlock, isLocked, touch,
     sanitize
