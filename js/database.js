@@ -241,7 +241,7 @@
     if (!row) throw new Error('Record not found');
     const updated = Object.assign({}, row, {
       deleted: 1, status: row.status === 'active' ? 'inactive' : row.status,
-      updatedAt: Utils.nowISO(), updatedBy: window.Auth && Auth.user ? Auth.user.id : null
+      updatedAt: Utils.nowISO(), updatedBy: window.Auth && typeof Auth.user === 'function' && Auth.user() ? Auth.user().id : null
     });
     await db[table].put(updated);
     await enqueue(table, id, 'delete', { id, deleted: 1, reason: reason || '' });
@@ -255,8 +255,8 @@
       id: Utils.uid('log'),
       action, entity, entityId,
       details: details || '',
-      userId: (window.Auth && Auth.user && Auth.user.id) || 'system',
-      userName: (window.Auth && Auth.user && Auth.user.name) || 'System',
+      userId: (window.Auth && typeof Auth.user === 'function' && Auth.user()?.id) || 'system',
+      userName: (window.Auth && typeof Auth.user === 'function' && Auth.user()?.name) || 'System',
       date: Utils.nowISO(),
       deviceId,
       synced: 0
@@ -360,8 +360,8 @@
       reference: meta.reference || '',
       reason: meta.reason || MOVEMENT_LABELS[meta.type] || '',
       date: meta.date || now,
-      userId: (window.Auth && Auth.user && Auth.user.id) || 'system',
-      userName: (window.Auth && Auth.user && Auth.user.name) || 'System',
+      userId: (window.Auth && typeof Auth.user === 'function' && Auth.user()?.id) || 'system',
+      userName: (window.Auth && typeof Auth.user === 'function' && Auth.user()?.name) || 'System',
       deviceId,
       synced: 0,
       createdAt: now,
@@ -501,9 +501,9 @@
         paymentStatus,
         paymentMethod: input.paymentMethod || settings.defaultPaymentMethod || 'Cash',
         paymentReference: input.paymentReference || '',
-        salespersonId: (window.Auth && Auth.user && Auth.user.id) || input.userId || 'system',
-        salesperson: (window.Auth && Auth.user && Auth.user.name) || input.salesperson || 'System',
-        userId: (window.Auth && Auth.user && Auth.user.id) || input.userId || 'system',
+        salespersonId: (window.Auth && typeof Auth.user === 'function' && Auth.user()?.id) || input.userId || 'system',
+        salesperson: (window.Auth && typeof Auth.user === 'function' && Auth.user()?.name) || input.salesperson || 'System',
+        userId: (window.Auth && typeof Auth.user === 'function' && Auth.user()?.id) || input.userId || 'system',
         date,
         status: 'completed',
         notes: input.notes || '',
@@ -614,8 +614,8 @@
           unitRefund: Utils.round2(saleItem.lineTotal / saleItem.quantity), refundAmount: refund,
           type: 'customer_return', reason: input.reason || 'Customer return',
           restock: input.restock !== false,
-          date: input.date || Utils.nowISO(), userId: (window.Auth && Auth.user && Auth.user.id) || 'system',
-          userName: (window.Auth && Auth.user && Auth.user.name) || 'System',
+          date: input.date || Utils.nowISO(), userId: (window.Auth && typeof Auth.user === 'function' && Auth.user()?.id) || 'system',
+          userName: (window.Auth && typeof Auth.user === 'function' && Auth.user()?.name) || 'System',
           status: 'completed', deviceId, createdAt: Utils.nowISO(), updatedAt: Utils.nowISO(),
           version: 1, synced: 0, deleted: 0
         };
@@ -695,8 +695,8 @@
           status: input.status || 'ordered',
           receivedAt: null,
           notes: input.notes || '',
-          userId: (window.Auth && Auth.user && Auth.user.id) || 'system',
-          userName: (window.Auth && Auth.user && Auth.user.name) || 'System',
+          userId: (window.Auth && typeof Auth.user === 'function' && Auth.user()?.id) || 'system',
+          userName: (window.Auth && typeof Auth.user === 'function' && Auth.user()?.name) || 'System',
           deviceId, createdAt: Utils.nowISO(), updatedAt: Utils.nowISO(),
           version: 1, synced: 0, deleted: 0
         };
@@ -821,8 +821,8 @@
         stockAllocated: 0,
         convertedSaleId: null,
         notes: input.notes || '',
-        userId: (window.Auth && Auth.user && Auth.user.id) || 'system',
-        userName: (window.Auth && Auth.user && Auth.user.name) || 'System',
+        userId: (window.Auth && typeof Auth.user === 'function' && Auth.user()?.id) || 'system',
+        userName: (window.Auth && typeof Auth.user === 'function' && Auth.user()?.name) || 'System',
         deviceId, createdAt: Utils.nowISO(), updatedAt: Utils.nowISO(),
         version: 1, synced: 0, deleted: 0
       };
@@ -869,8 +869,8 @@
       id: Utils.uid('pay'), entityType: 'customer', entityId: customerId,
       direction: 'in', amount: value, method: (meta && meta.method) || 'Cash',
       reference: (meta && meta.reference) || '', date: (meta && meta.date) || Utils.nowISO(),
-      userId: (window.Auth && Auth.user && Auth.user.id) || 'system',
-      userName: (window.Auth && Auth.user && Auth.user.name) || 'System',
+      userId: (window.Auth && typeof Auth.user === 'function' && Auth.user()?.id) || 'system',
+      userName: (window.Auth && typeof Auth.user === 'function' && Auth.user()?.name) || 'System',
       notes: (meta && meta.notes) || 'Customer balance payment',
       deviceId, createdAt: Utils.nowISO(), updatedAt: Utils.nowISO(), version: 1, synced: 0, deleted: 0
     };
@@ -896,8 +896,8 @@
       id: Utils.uid('pay'), entityType: 'supplier', entityId: supplierId,
       direction: 'out', amount: value, method: (meta && meta.method) || 'Cash',
       reference: (meta && meta.reference) || '', date: (meta && meta.date) || Utils.nowISO(),
-      userId: (window.Auth && Auth.user && Auth.user.id) || 'system',
-      userName: (window.Auth && Auth.user && Auth.user.name) || 'System',
+      userId: (window.Auth && typeof Auth.user === 'function' && Auth.user()?.id) || 'system',
+      userName: (window.Auth && typeof Auth.user === 'function' && Auth.user()?.name) || 'System',
       notes: (meta && meta.notes) || 'Supplier payment', deviceId,
       createdAt: Utils.nowISO(), updatedAt: Utils.nowISO(), version: 1, synced: 0, deleted: 0
     };
