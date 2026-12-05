@@ -21,6 +21,11 @@
 
   function canManage() { return Auth.can('settings.view'); }
 
+  function sessionIsCloud() {
+    const session = window.Auth && typeof Auth.current === 'function' ? Auth.current() : null;
+    return !!(session && session.backend && session.token);
+  }
+
   async function render(view) {
     if (!canManage()) {
       view.innerHTML = UI.emptyPanel('lock', 'Access denied', 'Your role does not permit access to settings.');
@@ -35,6 +40,7 @@
 
     const apiUrl = API.getUrl() || settings.apiUrl || '';
     const apiMode = API.getMode();
+    const showCloudLoginNote = API.isConfigured() && !sessionIsCloud();
 
     view.innerHTML = `
       <div class="page-intro">
@@ -130,6 +136,7 @@
                 { name: 'syncIntervalSeconds', label: 'Automatic sync interval (seconds)', type: 'number', min: 20, step: '1', hint: 'Minimum 20 seconds.' },
                 { name: 'autoSync', label: 'Synchronise automatically', type: 'checkbox', hint: 'Push and pull changes in the background.' }
               ], Object.assign({}, settings, { apiUrl: apiUrl, apiMode: apiMode }))}
+              ${showCloudLoginNote ? '<div class="callout warn mb-16"><i data-lucide="user-round-check"></i><span>This device is signed in locally. Sign out and sign in again before synchronising so Apps Script can authenticate the session.</span></div>' : ''}
               <div class="sync-big mt-16">
                 <div class="sync-ring"><i data-lucide="cloud"></i></div>
                 <div class="sb-text">
@@ -373,6 +380,10 @@
       App.refreshSyncBadges();
 
       Utils.toast('success', 'Settings saved', `${businessName} settings are active on this device and queued for cloud sync.`);
+      if (apiUrl && !sessionIsCloud()) {
+        Utils.toast('warn', 'Sign in again for cloud sync',
+          'The cloud URL is saved, but this device still has a local session. Sign out and sign in again to create a secure Google Sheets session before synchronising.');
+      }
       document.title = businessName + ' · Ocson Store Inc';
       App.router();
     } catch (err) {
@@ -406,6 +417,10 @@
           : `Web App responded${ping && ping.version ? ' (version ' + ping.version + ')' : ''}.`;
       }
       Utils.toast('success', 'Connection successful', health && health.records ? `${Utils.num(health.records)} backend records available.` : 'The Apps Script backend responded.');
+      if (!sessionIsCloud()) {
+        Utils.toast('warn', 'Backend reachable — sign in again',
+          'The Web App responded, but this device has a local session. Sign out and sign in again before synchronising.');
+      }
       Sync.updateConnection();
     } catch (err) {
       const title = document.getElementById('cloud-status-title');
