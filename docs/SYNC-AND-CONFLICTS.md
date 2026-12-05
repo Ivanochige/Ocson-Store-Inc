@@ -245,6 +245,9 @@ status and note.
 | `not_found` for a product | The product was deleted on another device; reconcile or void the local movement |
 | Pull never finishes | Use **Database → Download latest** to force a full pull |
 | Cloud session expired | Sign out and sign in again |
+| `Authentication required` after adding the Web App URL | The device is still on a local-only session. Sign out and sign in again so Apps Script issues a cloud session token. **Settings → Cloud** shows the last cloud sign-in error and its code |
+| Cloud sign-in error code `offline`, `timeout` or `api_error` | The Web App could not be reached. Check the `/exec` URL and set web-app access to **Anyone** |
+| Cloud sign-in error code `invalid_credentials` | The cloud password differs from the local password. Sign in with the password stored in the Google Sheet, or reset the cloud administrator verifier |
 | Device clock is wrong | Correct the system clock; nonces and tokens are time-sensitive |
 | Everything looks duplicated | Do not paste rows into Sheets manually; let `sync.push` write records |
 
