@@ -1,3 +1,3 @@
-Initial commit: Ocson Store Inc offline-first retail PWA
+Surface cloud sign-in failure details
 
-Complete application shell, 14 business modules, IndexedDB/Dexie local store, PBKDF2 authentication, queued multi-device sync with conflict handling, Google Apps Script backend, PWA service worker, GitHub Pages workflow, and documentation.
+Store the last cloud auth error and show it in the sync failure message and Settings > Cloud, with code-specific guidance for offline, timeout, invalid credential and challenge failures. The stored error clears after a successful cloud sign-in. Verified with an unreachable backend and with a successful recovery to push/pull.
