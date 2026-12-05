@@ -121,7 +121,10 @@
   async function request(action, payload, options) {
     if (!isConfigured()) throw new ApiError('Cloud backend is not configured. Add your Apps Script Web App URL in Settings → Cloud.', 'not_configured');
     const opts = Object.assign({ timeout: DEFAULT_TIMEOUT, auth: true }, options || {});
-    const token = opts.auth && window.Auth && Auth.token ? Auth.token : '';
+    // Auth.token is a function. Referencing it without calling it sends the
+    // function object, which JSON.stringify drops, so no token reaches Apps
+    // Script and every protected action fails with "Authentication required".
+    const token = opts.auth && window.Auth && typeof Auth.token === 'function' ? Auth.token() : '';
     const body = Object.assign({}, payload || {}, {
       action,
       token,
@@ -135,7 +138,17 @@
       const data = getMode() === 'cors' ? await corsRequest(url, opts.timeout) : await jsonp(url, opts.timeout);
       return data;
     } catch (err) {
-      if (err instanceof ApiError) throw err;
+      if (err instanceof ApiError) {
+        // Give the user a recovery action instead of repeating the backend's
+        // terse "Authentication required" string.
+        if (err.code === 'unauthorized' || err.code === 'session_expired' || err.code === 'invalid_token') {
+          throw new ApiError(
+            'Your cloud session is missing or has expired. Sign out and sign in again to reconnect to Google Sheets.',
+            err.code, err.details
+          );
+        }
+        throw err;
+      }
       throw new ApiError(err && err.message ? err.message : 'Unknown API error', 'api_error');
     }
   }
