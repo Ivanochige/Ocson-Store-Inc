@@ -120,11 +120,25 @@
     if (banner) banner.classList.toggle('hidden', state.online);
   }
 
+  function hasCloudSession() {
+    const session = window.Auth && typeof Auth.current === 'function' ? Auth.current() : null;
+    return !!(session && session.backend && session.token);
+  }
+
+  function requireCloudSession() {
+    if (!API.isConfigured()) return false;
+    if (hasCloudSession()) return true;
+    throw new Error('Cloud sign-in required. Sign out and sign in again so this device can create a secure Google Sheets session.');
+  }
+
   async function autoSync(reason) {
     if (state.running) return;
     if (!isOnline()) return;
     if (!API.isConfigured()) return;
     if (!Auth.isAuthenticated()) return;
+    // A local-only session cannot authenticate against Apps Script. Skip the
+    // background attempt; manual sync explains what to do.
+    if (!hasCloudSession()) return;
     await runSync({ silent: true, reason: reason || 'auto' });
   }
 
@@ -329,6 +343,7 @@
     const summary = { pushed: 0, duplicates: 0, conflicts: 0, errors: 0, pulled: 0, startedAt: new Date(started).toISOString() };
 
     try {
+      requireCloudSession();
       const pushStats = await pushQueue();
       Object.assign(summary, {
         pushed: pushStats.pushed, duplicates: pushStats.duplicates,
@@ -497,6 +512,7 @@
   async function downloadLatest() {
     if (!API.isConfigured()) throw new Error('Cloud backend is not configured.');
     if (!isOnline()) throw new Error('You are offline.');
+    requireCloudSession();
     let imported = 0;
     let watermark = null;
     let serverTime = null;
