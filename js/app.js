@@ -290,7 +290,9 @@
     Sync.init();
     Sync.updateConnection();
     if (result && result.backendError) {
-      Utils.toast('warn', 'Local sign-in', 'The cloud backend was unreachable. Your local session is active and queued work will sync later.');
+      const detail = result.backendError.message || 'The cloud backend could not be reached.';
+      Utils.toast('warn', 'Local sign-in only',
+        detail + ' You are working from this device; sign out and sign in again after fixing the cloud connection to enable sync.');
     }
     const target = App.lastRoute && Modules[App.lastRoute] ? App.lastRoute : 'dashboard';
     if (!location.hash || location.hash === '#/login') location.hash = '#/' + target;
